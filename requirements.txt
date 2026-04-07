@@ -1,0 +1,13 @@
+flask
+flask-login
+werkzeug
+scikit-learn
+imbalanced-learn
+pandas
+pdfplumber
+joblib
+cryptography
+fpdf
+xgboost
+
+

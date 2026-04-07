@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.vscode/
+
+# Python artifacts
+*.pyc
+*.pyo
+*.pyd
+
+# Local runtime outputs
+uploads/
+app.log
+*.log
+
+# Encryption keys / secrets
+encryption/encryption.key
+encryption.key
+*.key
+
+# Environment files
+.env
+.env.*
+
+# OS
+Thumbs.db
+Desktop.ini

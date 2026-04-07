@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OTP Verification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+    <div class="container">
+        <h2>Verify OTP</h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <ul class="flashes">
+            {% for category, message in messages %}
+              <li class="{{ category }}">{{ message }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        {% endwith %}
+
+        {% if otp %}
+          <p><strong>Testing OTP:</strong> {{ otp }}</p>
+        {% endif %}
+
+        <form action="{{ url_for('verify_otp') }}" method="POST">
+            <label for="otp">Enter OTP</label>
+            <input type="text" name="otp" id="otp" required />
+            <button type="submit">Verify</button>
+        </form>
+
+        <form action="{{ url_for('send_otp_route') }}" method="POST" style="margin-top: 1rem;">
+            <button type="submit">Resend OTP</button>
+        </form>
+    </div>
+</body>
+</html>
+
+
+
